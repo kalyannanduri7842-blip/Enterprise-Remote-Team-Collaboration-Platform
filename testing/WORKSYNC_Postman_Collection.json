@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "WORKSYNC Multi-Tenant Collaboration API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8103/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "workspaceId", "value": "1" }
+  ],
+  "item": [
+    { "name": "1. Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    {
+      "name": "2. Auth Login (Workspace Owner)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"owner@worksync.demo\",\"password\":\"WorkSync@1234\"}" }
+      }
+    },
+    { "name": "3. List Tenant Projects", "request": { "method": "GET", "url": "{{baseUrl}}/workspaces/{{workspaceId}}/projects", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "4. List Kanban Tasks", "request": { "method": "GET", "url": "{{baseUrl}}/workspaces/{{workspaceId}}/tasks", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "5. List Async Standups", "request": { "method": "GET", "url": "{{baseUrl}}/workspaces/{{workspaceId}}/standups", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "6. List ADR Decision Records", "request": { "method": "GET", "url": "{{baseUrl}}/workspaces/{{workspaceId}}/decisions", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "7. Workspace Analytics & Burndown", "request": { "method": "GET", "url": "{{baseUrl}}/workspaces/{{workspaceId}}/analytics", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}
